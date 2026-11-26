@@ -74,13 +74,32 @@ public class TesteDB {
                 System.out.println(u.getNome()+" + "+u.getMovimentacoes().size());
             }
         }
+    }
+
+    public static void testarAtualizarUsuario(){
+        UsuarioDao usuarioDao = new UsuarioDaoImpl(FabricaConexoes.getInstance());
+
+        Resultado<Usuario> resultado = usuarioDao.buscarId(3);
+
+        if(resultado.foiSucesso()){
+            Usuario usuario = resultado.comoSucesso().getObj();
+
+            usuario.setNome("Nome modificado!");
+            usuario.setEmail("email@moficado.com");
+            
+            resultado = usuarioDao.atualizar(3,usuario);
+            
+        }
+
+        System.out.println(resultado.getMsg());
 
 
     }
 
 
+
     public static void main(String[] args) {
-        testarCarregarOperacoesUsuarios();
+        testarAtualizarUsuario();
 
     }
 

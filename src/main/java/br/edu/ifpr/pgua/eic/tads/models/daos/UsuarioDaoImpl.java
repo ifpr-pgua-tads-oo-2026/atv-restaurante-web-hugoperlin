@@ -23,9 +23,29 @@ public class UsuarioDaoImpl implements UsuarioDao{
 
 
     @Override
-    public Resultado<Usuario> atualizar(Usuario u) {
-        // TODO Auto-generated method stub
-        return null;
+    public Resultado<Usuario> atualizar(int id, Usuario u) {
+        String sql = "UPDATE oo_usuario SET nome=?, telefone=?, email=? WHERE id=?";
+
+        try(Connection con=fabrica.getConnection()){
+            PreparedStatement pstm = con.prepareStatement(sql);
+
+            pstm.setString(1, u.getNome());
+            pstm.setString(2, u.getTelefone());
+            pstm.setString(3, u.getEmail());
+            pstm.setInt(4, id);
+
+            int ret = pstm.executeUpdate();
+
+            if(ret == 1){
+                return Resultado.sucesso("Usuário atualizado!", u);
+            }
+
+            return Resultado.erro("Erro ao atualizar usuário!");
+
+        }catch(SQLException e){
+            return Resultado.erro(e.getMessage());
+        }
+
     }
 
     @Override

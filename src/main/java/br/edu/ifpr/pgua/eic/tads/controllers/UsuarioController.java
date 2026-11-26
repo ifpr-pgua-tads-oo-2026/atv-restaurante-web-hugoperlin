@@ -21,12 +21,12 @@ public class UsuarioController {
         this.repositorio = repositorio;
     }
 
-    public void get(Context ctx){
+    public void getCadastrar(Context ctx){
         System.out.println("Renderizando cadastro.html");
         ctx.render("/usuarios/cadastro.html");
     }
 
-    public void post(Context ctx){
+    public void postCadastrar(Context ctx){
         String nome = ctx.formParam("nome");
         String cpf = ctx.formParam("cpf");
         String email = ctx.formParam("email");
@@ -55,7 +55,28 @@ public class UsuarioController {
         ctx.render("/usuarios/cadastro.html",dados);
     }
 
-    public void listar(Context ctx){
+    public void getAtualizar(Context ctx){
+
+        int id = Integer.valueOf(ctx.pathParam("id"));
+
+        Resultado<Usuario> resultado = repositorio.buscarId(id);
+
+        Map<String,Object> dados = new HashMap<>();
+
+        if(resultado.foiSucesso()){
+            Usuario usuario = resultado.comoSucesso().getObj();
+            
+            dados.put("usuario", usuario);
+
+
+        }
+        
+        ctx.render("/usuarios/cadastro.html",dados);
+
+        
+    }
+
+    public void getListar(Context ctx){
 
         Resultado<List<Usuario>> res = repositorio.listar();
 

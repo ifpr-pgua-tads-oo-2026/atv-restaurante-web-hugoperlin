@@ -59,5 +59,24 @@ public class UsuarioRepositoryImpl implements UsuarioRepository{
 
         return resDaoUsuario;
     }
+
+    @Override
+    public Resultado<Usuario> atualizar(int id, String nome, String cpf, String email, String telefone) {
+        if(nome.isEmpty() || nome.isBlank()){
+            return Resultado.erro("Nome de usuário inválido!");
+        }
+
+        if(email.isEmpty() || email.isBlank() || !email.contains("@")){
+            return Resultado.erro("E-mail de usuário inválido!");
+        }
+
+        Usuario u = new Usuario(cpf, nome, email, telefone, 0);
+        return dao.atualizar(id,u);
+    }
+
+    @Override
+    public Resultado<Usuario> buscarId(int id) {
+        return dao.buscarId(id);
+    }
     
 }
