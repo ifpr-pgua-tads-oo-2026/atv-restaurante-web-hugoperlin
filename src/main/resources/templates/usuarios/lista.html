@@ -18,6 +18,8 @@
                             <td th:text="${usuario.cpf}">12345</td>
                             <td th:text="${usuario.email}">email1@teste.com</td>
                             <td th:text="${usuario.telefone}">123456</td>
+                            <td><a href="" th:href="@{/usuarios/atualizar/{usuarioid}/(usuarioid=${usuario.id})}">Editar</a></td>
+                        
                         </tr>
                     </tbody>
                 </table>

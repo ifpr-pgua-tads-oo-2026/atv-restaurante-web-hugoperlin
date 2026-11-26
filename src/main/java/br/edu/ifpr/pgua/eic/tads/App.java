@@ -53,7 +53,9 @@ public class App {
         app.post("/usuarios/cadastro",usuariosController::postCadastrar);
         app.get("/usuarios/listar",usuariosController::getListar);
         
-        app.get("/usuarios/atualizar/{id}",usuariosController::getListar);
+        app.get("/usuarios/atualizar/{id}",usuariosController::getAtualizar);
+        app.post("/usuarios/atualizar/{id}",usuariosController::postAtualizar);
+        
         
 
         app.get("/funcionarios/cadastro",funcionariosController::get);

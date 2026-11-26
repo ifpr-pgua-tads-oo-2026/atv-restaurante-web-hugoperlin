@@ -71,9 +71,37 @@ public class UsuarioController {
 
         }
         
-        ctx.render("/usuarios/cadastro.html",dados);
+        ctx.render("/usuarios/cadastro.html",dados); 
+    }
 
-        
+    public void postAtualizar(Context ctx){
+        int id = Integer.valueOf(ctx.pathParam("id"));
+        String nome = ctx.formParam("nome");
+        String cpf = ctx.formParam("cpf");
+        String email = ctx.formParam("email");
+        String telefone = ctx.formParam("telefone");
+
+
+        Resultado<Usuario> res = repositorio.atualizar(id,nome, cpf, email, telefone);
+
+        String mensagem;
+        String tipoMensagem;
+        if(res.foiSucesso()){
+            Usuario u = res.comoSucesso().getObj();
+            mensagem = res.getMsg();
+            tipoMensagem = "sucesso";
+        }else{
+            mensagem = res.getMsg();
+            tipoMensagem = "erro";
+        }
+
+
+        Map<String,Object> dados = new HashMap<>();
+
+        dados.put("mensagem",mensagem);
+        dados.put("tipoMensagem",tipoMensagem);
+
+        ctx.redirect("/usuarios/listar");
     }
 
     public void getListar(Context ctx){
