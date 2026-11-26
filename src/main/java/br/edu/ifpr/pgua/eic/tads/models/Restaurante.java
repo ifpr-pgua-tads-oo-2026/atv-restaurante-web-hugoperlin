@@ -131,13 +131,7 @@ public class Restaurante {
         }
     }
 
-    public String gerarExtrato(String cpf){
-        Usuario usuario = buscarCpf(cpf);
-        if(usuario == null){
-            return "Usuário não encontrado!";
-        }
-        return usuario.gerarExtrato();
-    }
+
 
 
     public ArrayList<Usuario> getUsuarios(){

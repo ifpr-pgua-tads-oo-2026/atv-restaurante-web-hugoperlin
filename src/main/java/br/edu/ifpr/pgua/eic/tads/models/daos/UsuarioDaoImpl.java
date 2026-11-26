@@ -30,8 +30,32 @@ public class UsuarioDaoImpl implements UsuarioDao{
 
     @Override
     public Resultado<Usuario> buscarId(int id) {
-        // TODO Auto-generated method stub
-        return null;
+        String sql = "SELECT * FROM oo_usuario WHERE id=?";
+
+        try(Connection con = fabrica.getConnection()){
+
+            PreparedStatement pstm = con.prepareStatement(sql);
+
+            pstm.setInt(1, id);
+
+            ResultSet rs = pstm.executeQuery();
+
+            while(rs.next()){
+                String nome = rs.getString("nome");
+                String telefone = rs.getString("telefone");
+                String cpf = rs.getString("cpf");
+                String email = rs.getString("email");
+
+                Usuario u = new Usuario(id, nome, email, cpf, telefone);
+
+                return Resultado.sucesso("Usuário recuperado!", u);
+            }
+
+            return Resultado.erro("Usuário não encontrado!");
+
+        }catch(SQLException e){
+            return Resultado.erro(e.getMessage());
+        }
     }
 
     @Override

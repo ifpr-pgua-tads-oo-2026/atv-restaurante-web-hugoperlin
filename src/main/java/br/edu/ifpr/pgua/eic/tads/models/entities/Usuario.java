@@ -1,5 +1,7 @@
 package br.edu.ifpr.pgua.eic.tads.models.entities;
 
+import java.util.List;
+
 public final class Usuario extends Pessoa{
 
     //atributos
@@ -7,7 +9,7 @@ public final class Usuario extends Pessoa{
     private String telefone;
     private double saldo;
     
-    private RegistroOperacoes movimentacoes;
+    private List<Operacao> movimentacoes;
 
     public Usuario(int id, String nome, String email, String cpf, String telefone) {
         super(id, nome, email, cpf);
@@ -21,7 +23,15 @@ public final class Usuario extends Pessoa{
         telefone = ptelefone;
         saldo = psaldo;
         
-        this.movimentacoes = new RegistroOperacoes();
+    }
+
+
+    public void setMovimentacoes(List<Operacao> movimentacoes){
+        this.movimentacoes = movimentacoes;
+    }
+
+    public List<Operacao> getMovimentacoes(){
+        return this.movimentacoes;
     }
 
     public String getTelefone(){
@@ -31,7 +41,6 @@ public final class Usuario extends Pessoa{
     public boolean inserirCredito(double valor){
         if(valor > 0){
             saldo = saldo + valor;
-            movimentacoes.registrar("crédito", valor);
             return true;
         }
         return false;
@@ -45,15 +54,11 @@ public final class Usuario extends Pessoa{
     public boolean consumirRefeicao(double valor){
         if(valor > 0){
             saldo = saldo - valor;
-            movimentacoes.registrar("débito", valor);
             return true;
         }
         return false;
     }
 
-    public String gerarExtrato(){
-        return movimentacoes.listar();
-    }
 
     public String toString(){
         String str = "";
